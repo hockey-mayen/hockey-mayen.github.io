@@ -3,6 +3,8 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     // ✅ Script nur ausführen, wenn chronik-list auf der Seite existiert
     if (!chronikList) return;
+    // Auch die statisch erzeugten ersten Beiträge funktionieren ohne JSON-Nachladen.
+    ChronikGallery.enhance(chronikList);
 
     const loadMoreButton = document.createElement("button");
     loadMoreButton.textContent = "Mehr anzeigen";
@@ -29,7 +31,8 @@ document.addEventListener("DOMContentLoaded", async function () {
     });
 
     try {
-        const response = await fetch("/assets/data/chronik.json");
+        const version = chronikList.closest('[data-chronik-version]')?.dataset.chronikVersion;
+        const response = await fetch('/assets/data/chronik.json' + (version ? `?v=${encodeURIComponent(version)}` : ''));
         const chronicData = await response.json();
 
         chronicData.events.forEach((eventYear) => {
@@ -76,7 +79,10 @@ document.addEventListener("DOMContentLoaded", async function () {
                 ChronikContent.appendText(paragraph, entry.event, maxLength);
                 entryDiv.append(heading, paragraph);
 
-                if (Array.isArray(entry.images)) {
+                if (entry.imageLayout === 'carousel') {
+                    const gallery = ChronikGallery.create(entry, { hero: isInitialBatch && entryIndex === 0 });
+                    if (gallery) entryDiv.appendChild(gallery);
+                } else if (Array.isArray(entry.images)) {
                     const gallery = document.createElement('div');
                     gallery.className = 'chronik-images';
 
@@ -114,6 +120,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
                 chronikList.appendChild(entryDiv);
                 wireImageLoaders(entryDiv);
+                ChronikGallery.enhance(entryDiv);
             });
 
             displayedEntries += nextEntries.length;

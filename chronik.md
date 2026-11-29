@@ -17,7 +17,7 @@ scripts:
 <div class="chronik-wrapper">
     <!-- Chronik-Inhalt -->
     <div class="timeline-container">
-        <ul id="timeline"></ul>
+        <ul id="timeline" data-chronik-version="{{ site.time | date: '%s' }}"></ul>
     </div>
 
     <!-- Fixierte Jahr-Navigation direkt neben den Chronik-Texten --> 

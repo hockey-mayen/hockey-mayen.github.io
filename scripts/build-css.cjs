@@ -16,6 +16,7 @@ const sourceFiles = [
   'impressum.css',
   'events.css',
   'highlights.css',
+  'chronik-gallery.css',
   'kontakt.css',
   'training.css',
   'turniere.css',

@@ -1,0 +1,158 @@
+/* Nur ausdrücklich als Karussell markierte Beiträge; ältere Bildlisten bleiben vertikal. */
+.chronik-gallery {
+    min-width: 0;
+}
+
+.chronik-gallery-viewport {
+    position: relative;
+}
+
+.chronik-gallery-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    border-radius: 6px;
+    scrollbar-width: thin;
+}
+
+.chronik-gallery .img-wrap {
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 0;
+    aspect-ratio: 3 / 2;
+    margin: 0;
+    background: #e9eeeb;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    border-radius: 0;
+}
+
+.chronik-gallery .img-wrap .img-skeleton {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+}
+
+.chronik-gallery .img-wrap img,
+.chronik-gallery .img-wrap.is-loaded img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    margin: 0;
+    border-radius: 0;
+}
+
+.chronik-gallery-arrow {
+    display: none;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 50%;
+    background: rgba(13, 58, 44, 0.68);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    font: 36px/1 Arial, sans-serif;
+}
+
+/* Ohne JavaScript bleibt die native horizontale Galerie mit sichtbaren Bildern nutzbar. */
+.chronik-gallery:not([data-gallery-ready]) img { opacity: 1; }
+.chronik-gallery .img-wrap.is-loaded img { opacity: 1; }
+.chronik-gallery:not([data-gallery-ready]) .img-skeleton,
+.chronik-gallery:not([data-gallery-ready]) .chronik-gallery-controls { display: none; }
+
+.chronik-gallery[data-gallery-ready] .chronik-gallery-arrow {
+    display: grid;
+    place-items: center;
+}
+
+.chronik-gallery-previous { left: 10px; }
+.chronik-gallery-next { right: 10px; }
+.chronik-gallery-arrow:hover:not(:disabled) { background: rgba(13, 58, 44, 0.92); }
+.chronik-gallery-arrow:disabled { opacity: 0.35; cursor: default; }
+
+.chronik-gallery-arrow:focus-visible,
+.chronik-gallery-playback:focus-visible,
+.chronik-gallery-track:focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: -3px;
+}
+
+.chronik-entry .chronik-gallery-status,
+.chronik-gallery-status {
+    text-align: center;
+    font-size: 14px;
+    color: var(--color-muted);
+    margin: 8px 0 12px;
+}
+
+.chronik-gallery-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 4px 16px;
+    padding: 6px 10px;
+}
+
+.chronik-gallery-controls .chronik-gallery-status {
+    margin: 0;
+}
+
+.chronik-gallery-playback {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(13, 58, 44, 0.68);
+    color: #fff;
+    cursor: pointer;
+}
+
+.chronik-gallery-playback:hover:not(:disabled) { background: rgba(13, 58, 44, 0.92); }
+
+.chronik-gallery-playback-icon {
+    display: block;
+    width: 12px;
+    height: 14px;
+    border-inline: 4px solid currentColor;
+}
+
+.chronik-gallery-playback[data-state="paused"] .chronik-gallery-playback-icon {
+    width: 0;
+    height: 0;
+    margin-left: 3px;
+    border: 0;
+    border-top: 7px solid transparent;
+    border-bottom: 7px solid transparent;
+    border-left: 11px solid currentColor;
+}
+
+.chronik-gallery-playback:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+@media (max-width: 600px) {
+    .chronik-gallery-track { border-radius: 0; }
+    .chronik-gallery-previous { left: 8px; }
+    .chronik-gallery-next { right: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .chronik-gallery .img-skeleton::after { animation: none; }
+    .chronik-gallery img { transition: none; }
+}
