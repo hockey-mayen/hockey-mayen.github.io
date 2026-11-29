@@ -76,6 +76,18 @@
     place-items: center;
 }
 
+/* Geometrischer Pfeil ohne Schrift-Baseline, auch auf Smartphone-Browsern mittig. */
+.chronik-gallery-arrow > span {
+    display: block;
+    width: 12px;
+    height: 20px;
+    font-size: 0;
+    background: currentColor;
+    clip-path: polygon(0 0, 4px 0, 12px 10px, 4px 20px, 0 20px, 8px 10px);
+}
+
+.chronik-gallery-previous > span { transform: scaleX(-1); }
+
 .chronik-gallery-previous { left: 10px; }
 .chronik-gallery-next { right: 10px; }
 .chronik-gallery-arrow:hover:not(:disabled) { background: rgba(13, 58, 44, 0.92); }
@@ -148,6 +160,11 @@
 
 @media (max-width: 600px) {
     .chronik-gallery-track { border-radius: 0; }
+    .chronik-gallery-arrow {
+        top: auto;
+        bottom: 12px;
+        transform: none;
+    }
     .chronik-gallery-previous { left: 8px; }
     .chronik-gallery-next { right: 8px; }
 }
