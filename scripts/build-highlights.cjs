@@ -61,6 +61,7 @@ async function build() {
             return { json: async () => data };
         };
         window.eval(fs.readFileSync(path.join(root, 'assets/js/chronik-content.js'), 'utf8'));
+        window.eval(fs.readFileSync(path.join(root, 'assets/js/chronik-gallery.js'), 'utf8'));
         window.eval(fs.readFileSync(path.join(root, 'assets/js/highlights.js'), 'utf8'));
 
         const list = window.document.getElementById('chronik-list');
@@ -107,6 +108,8 @@ async function build() {
             wrap.style.setProperty('--image-ratio', `${width} / ${height}`);
         }
 
+        // Ereignisbehandlung wird erst im echten Browser verbunden, nicht serialisiert.
+        list.querySelectorAll('[data-gallery-ready]').forEach(gallery => gallery.removeAttribute('data-gallery-ready'));
         list.dataset.initialCount = String(entryCount);
         const entries = Array.from(list.children, element => element.outerHTML).join('\n');
         const html = `<div class="highlight-list" id="chronik-list" data-initial-count="${entryCount}">\n${entries}\n</div>\n`

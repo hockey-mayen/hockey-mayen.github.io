@@ -1,5 +1,6 @@
 async function loadChronik() {
-    const response = await fetch("/assets/data/chronik.json");
+    const version = document.getElementById('timeline')?.dataset.chronikVersion;
+    const response = await fetch('/assets/data/chronik.json' + (version ? `?v=${encodeURIComponent(version)}` : ''));
     const data = await response.json();
     const timelineContainer = document.getElementById("timeline");
     const yearColumnLeft = document.getElementById("year-column-left");
@@ -38,7 +39,10 @@ async function loadChronik() {
             short.classList.add('event-text');
             full.classList.add('event-text');
 
-            if (Array.isArray(entry.images)) {
+            if (entry.imageLayout === 'carousel') {
+                const gallery = ChronikGallery.create(entry);
+                if (gallery) details.appendChild(gallery);
+            } else if (Array.isArray(entry.images)) {
                 const gallery = document.createElement('div');
                 gallery.className = 'event-gallery';
                 entry.images.forEach(value => {
@@ -129,6 +133,7 @@ async function loadChronik() {
     });
 
     // Scroll-Tracking aktivieren
+    ChronikGallery.enhance(timelineContainer);
     window.addEventListener("scroll", highlightCurrentYear);
 }
 
