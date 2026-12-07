@@ -41,6 +41,16 @@ og_image: /assets/images/og.jpg
 
 ## Training
 
+<aside class="training-notice" aria-labelledby="training-notice-title">
+    <h3 id="training-notice-title">Hallentraining zum Jahreswechsel 2026/27</h3>
+    <p>Wegen schulischer Nutzung steht uns die Sporthalle vom <strong><time datetime="2026-12-09">09.12.</time> bis einschließlich <time datetime="2026-12-18">18.12.2026</time></strong> nicht zur Verfügung. In dieser Zeit fällt das Hallentraining aus.</p>
+    <ul>
+        <li><strong>Dienstagsgruppen:</strong> Training ist noch am <strong><time datetime="2026-12-08">08.12.</time> und <time datetime="2026-12-22">22.12.2026</time></strong> möglich. Im neuen Jahr geht es am <strong><time datetime="2027-01-12">12.01.2027</time></strong> wieder los.</li>
+        <li><strong>Donnerstagsgruppen:</strong> Dieses Jahr gibt es keine weiteren Hallentermine. Weiter geht es am <strong><time datetime="2027-01-14">14.01.2027</time></strong>.</li>
+    </ul>
+    <p>In den <strong>Weihnachtsferien vom <time datetime="2026-12-23">23.12.2026</time> bis <time datetime="2027-01-08">08.01.2027</time></strong> findet kein Training statt. Alle Termine gelten zu den gewohnten Trainingszeiten.</p>
+</aside>
+
 <div  data-aos="fade-up" data-aos-delay="200" >
 <h3>Unsere Trainingszeiten</h3>
 
