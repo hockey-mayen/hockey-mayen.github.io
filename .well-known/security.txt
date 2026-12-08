@@ -1,0 +1,4 @@
+Contact: https://hockey-mayen.de/kontakt/?recipient=webmaster
+Expires: 2027-06-08T23:59:59Z
+Preferred-Languages: de, en
+Canonical: https://hockey-mayen.de/.well-known/security.txt
